@@ -69,38 +69,8 @@ class AdminController extends Controller
 
     public function storeAlat(Request $req)
     {
-        // VALIDASI
-        $req->validate([
-            'nama_alat'   => 'required|string|max:255',
-            'kategori_id' => 'required|exists:kategoris,id',
-            'stok'        => 'required|integer|min:0',
-            'gambar'      => 'nullable|image|mimes:jpg,jpeg,png,jfif|max:2048'
-        ]);
-
-        // SIAPKAN DATA
-        $data = [
-            'nama_alat'   => $req->nama_alat,
-            'kategori_id' => $req->kategori_id,
-            'stok'        => $req->stok,
-        ];
-
-        // HANDLE UPLOAD GAMBAR
-        if ($req->hasFile('gambar')) {
-            $file = $req->file('gambar');
-
-            // bikin nama unik
-            $namaFile = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-
-            // simpan ke storage/app/public/gambar_alat
-            $file->storeAs('gambar_alat', $namaFile, 'public');
-
-            $data['gambar'] = $namaFile;
-        }
-
-        // SIMPAN KE DATABASE
-        Alat::create($data);
-
-        return back()->with('success', 'Alat berhasil ditambahkan');
+        Alat::create($req->all());
+        return back()->with('success', 'Alat ditambah');
     }
 
     public function destroyAlat($id)

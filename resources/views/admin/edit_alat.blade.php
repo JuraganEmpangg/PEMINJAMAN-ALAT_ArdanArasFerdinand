@@ -13,12 +13,10 @@
                     Edit Alat
                 </h3>
 
-                {{-- 🔥 TAMBAH enctype --}}
-                <form action="{{ route('admin.alat.update', $alat->id) }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('admin.alat.update', $alat->id) }}" method="POST">
                     @csrf
                     @method('PUT')
 
-                    {{-- NAMA --}}
                     <div class="mb-4">
                         <label class="block text-gray-700 text-sm font-bold mb-2">Nama Alat</label>
                         <input type="text" name="nama_alat" value="{{ $alat->nama_alat }}"
@@ -26,7 +24,6 @@
                             required>
                     </div>
 
-                    {{-- KATEGORI --}}
                     <div class="mb-4">
                         <label class="block text-gray-700 text-sm font-bold mb-2">Kategori</label>
                         <select name="kategori_id"
@@ -39,7 +36,6 @@
                         </select>
                     </div>
 
-                    {{-- STOK --}}
                     <div class="mb-4">
                         <label class="block text-gray-700 text-sm font-bold mb-2">Stok</label>
                         <input type="number" name="stok" value="{{ $alat->stok }}"
@@ -47,19 +43,6 @@
                             required>
                     </div>
 
-                    {{-- 🔥 GAMBAR LAMA --}}
-                    <div class="mb-4">
-                        <label class="block text-gray-700 text-sm font-bold mb-2">Gambar Saat Ini</label>
-
-                        @if($alat->gambar)
-                            <img src="{{ asset('storage/gambar_alat/' . $alat->gambar) }}"
-                                 class="w-32 h-32 object-cover rounded shadow">
-                        @else
-                            <p class="text-gray-400 text-sm">Belum ada gambar</p>
-                        @endif
-                    </div>
-
-                    {{-- 🔥 INPUT GAMBAR BARU --}}
                     <div class="mb-4">
                         <label class="block text-gray-700 text-sm font-bold mb-2">Ganti Gambar</label>
                         <input type="file" name="gambar"
@@ -67,11 +50,10 @@
                         <p class="text-xs text-gray-500 mt-1">Kosongkan jika tidak ingin mengganti gambar</p>
                     </div>
 
-                    {{-- BUTTON --}}
                     <div class="flex items-center justify-between mt-6">
                         <button type="submit"
                                 class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
-                            Simpan Perubahan
+                            Simpan
                         </button>
 
                         <a href="{{ route('admin.alat') }}"

@@ -9,8 +9,7 @@ class Alat extends Model
     protected $fillable = [
         'kategori_id',
         'nama_alat',
-        'stok',
-        'gambar',
+        'stok', 
     ];
 
     public function kategori()

@@ -8,13 +8,12 @@
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
             
-            {{-- FORM TAMBAH ALAT --}}
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
                 <h3 class="text-lg font-bold text-gray-800 mb-4 border-b pb-2">
                     Tambah Alat
                 </h3>
 
-                <form action="{{ route('admin.alat.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+                <form action="{{ route('admin.alat.store') }}" method="POST" class="space-y-4">
                     @csrf
 
                     <div>
@@ -34,12 +33,6 @@
                             class="w-1/3 rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm">
                     </div>
 
-                    {{-- INPUT GAMBAR --}}
-                    <div>
-                        <input type="file" name="gambar"
-                            class="w-full text-sm text-gray-700">
-                    </div>
-
                     <button type="submit"
                         class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 rounded-md text-sm transition">
                         Simpan Alat
@@ -47,7 +40,6 @@
                 </form>
             </div>
 
-            {{-- TABEL DATA ALAT --}}
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
                 <h3 class="text-lg font-bold text-gray-800 mb-4 border-b pb-2">
                     Daftar Alat
@@ -57,7 +49,6 @@
                     <table class="min-w-full divide-y divide-gray-200">
                         <thead class="bg-gray-50">
                             <tr>
-                                <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Gambar</th>
                                 <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Nama Alat</th>
                                 <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Kategori</th>
                                 <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Stok</th>
@@ -68,15 +59,6 @@
                         <tbody class="divide-y divide-gray-200">
                             @foreach ($alats as $a)
                             <tr>
-                                {{-- GAMBAR --}}
-                                <td class="px-4 py-2">
-                                    @if($a->gambar)
-                                        <img src="{{ asset('storage/gambar_alat/' . $a->gambar) }}"
-                                            class="w-16 h-16 object-cover rounded-lg shadow">
-                                    @else
-                                        <span class="text-gray-400 text-sm">Tidak ada</span>
-                                    @endif
-                                </td>
 
                                 <td class="px-4 py-2 text-sm text-gray-800">
                                     {{ $a->nama_alat }}
